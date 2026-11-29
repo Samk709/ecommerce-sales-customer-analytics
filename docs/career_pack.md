@@ -6,61 +6,39 @@ This document equips you with battle-tested career assets for portfolio presenta
 
 ## 1. High-Impact Resume Bullets
 
-Each bullet incorporates the **Action-Context-Result** framework with exact, verified project figures and explicit source attribution.
+E-Commerce Sales & Customer Intelligence Analytics Platform
+MySQL, Python (Pandas, Plotly, Statsmodels), Streamlit, GitHub | github.com/Samk709/ecommerce-sales-customer-analytics | olist-sales-analytics-sk.streamlit.app
 
-- **Architected End-to-End Analytics Pipeline**: Engineered an enterprise analytics platform evaluating **96,478 delivered orders** and **R$ 13,221,498.11** in merchandise revenue (**R$ 15,419,773.75 GMV**), transitioning 9 raw datasets into a normalized MySQL relational database and an analytical Star Schema warehouse optimized for BI reporting.  
-  *(Source: `docs/sql_results.md` Query 1; `data/exports/dim_orders.csv`)*
-
-- **Segmented Customer Base via Hybrid RFM Model**: Designed a hybrid discrete-quantile RFM segmentation model across **93,358 unique customers**, overcoming a severe **97.00% single-order bias** to isolate **6,929 Top Value customers** driving **R$ 2,358,970.15** (**17.84%** of revenue) with an average spend of **R$ 340.45** (**+140.4%** above platform average of R$ 141.62).  
-  *(Source: `docs/eda_findings.md` Section 1; `data/exports/rfm_segment_summary.csv`)*
-
-- **Quantified Customer Retention & Unit Economics**: Modeled historical Customer Lifetime Value (CLV) proving repeat customers (**2,801 users**, **3.00%** of customer base) generate an **+88.5% CLV premium** (**R$ 260.05 vs R$ 137.96**), while diagnosing monthly cohort retention across 2017 to reveal a **0.49% Month-1 retention rate** across the 2017 heatmap cohorts (**0.47%** across all 18 observed cohorts Jan 2017–Jun 2018; peak **0.72% in October 2017**), shifting commercial strategy from acquisition to retention.  
-  *(Source: `docs/eda_findings.md` Sections 2 & 3; `data/exports/cohort_retention_matrix.csv`)*
-
-- **Analyzed Logistics SLA Impact on CSAT**: Evaluated **96,353 customer review ratings** with verified delivery dates against calendar delivery deadlines (Query 8; out of **96,361 total reviews** on delivered orders in Query 5, excluding 8 orders lacking delivery dates), identifying an immediate **2.02-star customer satisfaction cliff** upon delivery SLA breach (**4.29 on-time vs 2.27 late stars**) and modeling ongoing delay penalty at **-0.0160 stars/day late** ($p = 3.48 \times 10^{-32}$) via OLS regression.  
-  *(Source: `docs/sql_results.md` Query 5 & Query 8; `docs/eda_findings.md` Section 5)*
-
-- **Developed Zero-Database Web App & Production Tests**: Deployed a zero-database interactive Streamlit analytics application with reactive multi-dimensional filtering, 30-day Holt-Winters revenue forecasting (**12.90% holdout WAPE**, **R$ 4,647.90 MAE**), and built an automated **47-test pytest suite** ensuring 100% financial reconciliation and exception-free page rendering across SQL, Python, and UI layers.  
-  *(Source: `docs/eda_findings.md` Section 7; `tests/test_streamlit_kpis.py`)*
-
----
+- Cleaned 9 raw tables of 99,441 Olist e-commerce orders (2016-2018) with Python and loaded them into a normalized MySQL database with keys and indexes.
+- Wrote 22 SQL queries (joins, CTEs, window functions: LAG, NTILE, DENSE_RANK) and cross-checked totals two ways: R$13,221,498.11 delivered revenue across 96,478 orders; the top 10% of customers generate 41.10% of revenue.
+- Segmented 93,358 customers with a rule-based RFM model: only 3.00% (2,801) ordered more than once, and they spent 88.5% more (R$260.05 vs R$137.96), mostly by ordering twice; month-1 cohort retention averaged about 0.5%.
+- Analyzed 96,353 reviews against delivery dates: orders arriving after the estimated date averaged 2.27 stars vs 4.29 on time (6.77% of orders), with the biggest drop in the first week late.
+- Deployed a 5-page Streamlit dashboard with filters, Plotly charts and a 30-day Holt-Winters sales forecast (12.90% holdout WAPE), backed by 50+ pytest checks that reconcile key numbers to the SQL results.
 
 ## 2. LinkedIn Launch Post
 
 ```text
-🚀 Excited to share my latest portfolio project: An end-to-end E-Commerce Sales & Customer Intelligence Analytics Platform!
+I just finished an end-to-end analytics project on about 100,000 Brazilian e-commerce orders (Olist, 2016-2018): Python cleaning, a normalized MySQL database, 22 SQL queries, customer analysis in Python, and a live Streamlit dashboard.
 
-Working with ~100k Brazilian e-commerce orders (Olist dataset), I built a complete data pipeline spanning Python ETL, MySQL 8.0 relational modeling, Power BI Star Schema specifications, and an interactive Streamlit web dashboard.
+What the data showed:
 
-Here are 4 key findings from the data:
+1) Repeat buyers are rare. Only 3.00% of customers (2,801 of 93,358) ordered more than once. They spent 88.5% more over the period (R$260.05 vs R$137.96), mainly because they placed about two orders. Month-1 cohort retention averaged about 0.5%.
 
-1️⃣ The Loyalty Premium:
-Only 3.00% of customers purchase more than once (2,801 out of 93,358). However, repeat buyers generate an +88.5% Customer Lifetime Value (CLV) premium (R$ 260.05 vs R$ 137.96 for one-time buyers). 
+2) Standard RFM scoring struggles when 97% of customers buy once, so I used a rule-based version. The 6,929 "Top Value" customers (7.4% of the base) generated R$2.36M, 17.84% of revenue, averaging R$340.45 per customer.
 
-2️⃣ Overcoming the Frequency Trap (RFM Segmentation):
-Standard quintile RFM breaks when 97.00% of customers purchase once. I engineered a hybrid discrete-quantile model that isolated 6,929 "Top Value" customers who drive R$ 2.36M (17.84% of total revenue) with an average order value of R$ 340.45.
+3) Delivery matters. Orders delivered after the estimated date averaged 2.27 stars vs 4.29 for on-time orders. Most of the drop happens in the first week late (3.29 stars at 1-3 days, 2.10 at 4-7 days). This is an association, not proof of cause.
 
-3️⃣ The Logistics Satisfaction Cliff:
-Delivering on-time yields an average CSAT of 4.29 / 5.0 stars. Missing the estimated delivery date triggers an immediate 2.02-star drop to 2.27 stars, with ratings eroding further by -0.016 stars for every additional day of delay.
+4) A baseline 30-day Holt-Winters forecast reached 12.90% WAPE on a holdout window.
 
-4️⃣ Forecasting & Financial Modeling:
-Built a 30-day additive Holt-Winters forecast capturing weekly seasonality, validated with a 12.90% WAPE on holdout test data.
+Tools: MySQL (joins, CTEs, window functions), Python (Pandas, Plotly, Statsmodels), Streamlit, pytest (50+ tests). Profit figures use assumed margins because Olist has no cost data, and they are labelled that way. A Power BI data model and DAX measures are documented in the repo.
 
-🛠 Tech Stack:
-• SQL (MySQL 8.0): Normalized relational schema, CTEs, Window Functions, Query Optimization
-• Python (Pandas, Plotly, Statsmodels, SciPy): ETL, Cohort Retention, OLS Regression, Time-Series
-• Streamlit: Multi-page interactive executive web dashboard with zero-database cloud architecture
-• QA: 47 automated tests validating referential integrity, financial balance, and UI page rendering
+Live app: https://olist-sales-analytics-sk.streamlit.app
+Code: https://github.com/Samk709/ecommerce-sales-customer-analytics
 
-🔗 Check out the full GitHub repository, SQL queries, and interactive dashboard code:
-https://github.com/Samk709/ecommerce-sales-customer-analytics
+Feedback is welcome!
 
-Feedback and thoughts are welcome!
-
-#DataAnalytics #SQL #Python #Streamlit #PowerBI #DataScience #PortfolioProject #EcommerceAnalytics
+#DataAnalytics #SQL #Python #Streamlit #PortfolioProject
 ```
-
----
 
 ## 3. 15 Technical Interview Questions & In-Depth Model Answers
 
