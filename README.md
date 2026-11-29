@@ -1,6 +1,6 @@
 # E-Commerce Sales & Customer Intelligence Analytics Platform
 
-**Live demo**: link coming after deployment
+**Live demo**: https://olist-sales-analytics-sk.streamlit.app/
 
 An end-to-end data analytics and customer intelligence platform built on the **Olist Brazilian E-Commerce** ecosystem (~100k orders, 2016–2018).
 
