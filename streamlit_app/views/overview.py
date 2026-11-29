@@ -183,7 +183,7 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
                 tickfont=dict(size=10, color="#D97706")
             )
         )
-        apply_plotly_theme(fig_trend, "Monthly Delivered Revenue (R$) & Month-over-Month Growth Rate", "Purchase Year-Month", "Revenue (R$)", height=400)
+        apply_plotly_theme(fig_trend, "Monthly Delivered Revenue (R$) & Month-over-Month Growth Rate", "Purchase Year-Month", "Revenue (R$)", height=420, legend_y=-0.22, margin_top=65, margin_bottom=65)
         st.plotly_chart(fig_trend, use_container_width=True, config=PLOTLY_CONFIG)
         
         # Pre-2017 baseline caption computed dynamically from data
@@ -221,7 +221,8 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
             textposition="auto",
             hovertemplate="<b>State: %{y}</b><br>Delivered Revenue: R$ %{x:,.2f}<extra></extra>"
         )
-        apply_plotly_theme(fig_state, "Top 10 States by Delivered Revenue (R$)", "Revenue (R$)", "State", height=400)
+        fig_state.update_layout(showlegend=False)
+        apply_plotly_theme(fig_state, "Top 10 States by Delivered Revenue (R$)", "Revenue (R$)", "State", height=400, margin_top=55, margin_bottom=40)
         st.plotly_chart(fig_state, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "📋 Monthly Sales Summary Table":

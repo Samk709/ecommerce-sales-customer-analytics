@@ -133,7 +133,7 @@ def render_products_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, produc
             barmode="group",
             yaxis=dict(autorange="reversed")
         )
-        apply_plotly_theme(fig_cat, "Delivered Revenue vs Assumed Gross Profit by Macro Category", "Amount (R$)", "Category Group", height=420)
+        apply_plotly_theme(fig_cat, "Delivered Revenue vs Assumed Gross Profit by Macro Category", "Amount (R$)", "Category Group", height=440, legend_y=-0.18, margin_top=60, margin_bottom=60)
         st.plotly_chart(fig_cat, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "⚖️ 80/20 Product Pareto Curve":
@@ -165,7 +165,7 @@ def render_products_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, produc
             # Vertical Cutoff
             fig_pareto.add_vline(x=top_80_pct, line_dash="dash", line_color="#10B981", annotation_text=f"Top {top_80_pct:.1f}% SKUs ({top_80_skus:,})", annotation_position="top left")
             
-            apply_plotly_theme(fig_pareto, "Product Pareto Curve (80/20 Distribution)", "Cumulative % of Unique Products", "Cumulative % of Revenue", height=420)
+            apply_plotly_theme(fig_pareto, "Product Pareto Curve (80/20 Distribution)", "Cumulative % of Unique Products", "Cumulative % of Revenue", height=420, legend_y=-0.18, margin_top=60, margin_bottom=55)
             st.plotly_chart(fig_pareto, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "🏆 Top 20 Best-Selling Products":

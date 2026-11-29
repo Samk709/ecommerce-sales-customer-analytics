@@ -303,20 +303,24 @@ def apply_plotly_theme(
     title: str = "",
     x_title: str = "",
     y_title: str = "",
-    height: int = 370
+    height: int = 370,
+    legend_y: float = -0.18,
+    margin_top: int = 60,
+    margin_bottom: int = 60
 ) -> go.Figure:
-    """Applies clean enterprise styling to Plotly figures with consistent colors and fonts."""
+    """Applies clean enterprise styling to Plotly figures with consistent colors, fonts, and non-overlapping legends."""
     fig.update_layout(
         title=dict(
             text=f"<b>{title}</b>" if title else "",
             font=dict(family="Segoe UI, sans-serif", size=13, color=COLOR_PRIMARY_NAVY),
             x=0.01,
-            xanchor="left"
+            xanchor="left",
+            y=0.98
         ),
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=45, r=20, t=55 if title else 20, b=40),
+        margin=dict(l=50, r=30, t=margin_top if title else 25, b=margin_bottom),
         height=height,
         font=dict(family="Segoe UI, sans-serif", size=11, color=COLOR_SLATE_DARK),
         xaxis=dict(
@@ -340,10 +344,10 @@ def apply_plotly_theme(
         ),
         legend=dict(
             orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="right",
-            x=1,
+            yanchor="top",
+            y=legend_y,
+            xanchor="center",
+            x=0.5,
             font=dict(size=10)
         )
     )

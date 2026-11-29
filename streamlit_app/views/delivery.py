@@ -102,8 +102,8 @@ def render_delivery_view(orders_df: pd.DataFrame):
                 textposition="auto",
                 hovertemplate="<b>%{x}</b><br>Score: %{y:.2f} stars<extra></extra>"
             ))
-            fig_binary.update_layout(yaxis=dict(range=[0, 5]))
-            apply_plotly_theme(fig_binary, "CSAT Score: On-Time vs Delayed Delivery", "", "Review Rating (1-5)", height=380)
+            fig_binary.update_layout(yaxis=dict(range=[0, 5]), showlegend=False)
+            apply_plotly_theme(fig_binary, "CSAT Score: On-Time vs Delayed Delivery", "", "Review Rating (1-5)", height=380, margin_top=55, margin_bottom=40)
             st.plotly_chart(fig_binary, use_container_width=True, config=PLOTLY_CONFIG)
 
         with row1_c2:
@@ -119,8 +119,8 @@ def render_delivery_view(orders_df: pd.DataFrame):
                     textposition="auto",
                     hovertemplate="<b>%{x}</b><br>Avg Score: %{y:.2f} stars<extra></extra>"
                 ))
-                fig_tiers.update_layout(yaxis=dict(range=[0, 5]))
-                apply_plotly_theme(fig_tiers, "Average CSAT Across Fulfillment Delay Tiers", "Delay Tier", "Review Score (1-5)", height=380)
+                fig_tiers.update_layout(yaxis=dict(range=[0, 5]), showlegend=False)
+                apply_plotly_theme(fig_tiers, "Average CSAT Across Fulfillment Delay Tiers", "Delay Tier", "Review Score (1-5)", height=380, margin_top=55, margin_bottom=40)
                 st.plotly_chart(fig_tiers, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "📉 Late Order Rating Decay (OLS Regression)":
@@ -168,7 +168,7 @@ def render_delivery_view(orders_df: pd.DataFrame):
                 hovertemplate="OLS Trend: %{y:.2f} stars<extra></extra>"
             ))
             fig_ols.update_layout(yaxis=dict(range=[1, 4]))
-            apply_plotly_theme(fig_ols, "CSAT Rating Degradation per Additional Day Late (delay_days > 0)", "Days Delayed Past SLA", "Average Review Rating", height=400)
+            apply_plotly_theme(fig_ols, "CSAT Rating Degradation per Additional Day Late (delay_days > 0)", "Days Delayed Past SLA", "Average Review Rating", height=420, legend_y=-0.22, margin_top=65, margin_bottom=65)
             st.plotly_chart(fig_ols, use_container_width=True, config=PLOTLY_CONFIG)
             st.caption("Note: Linear OLS trendline (-0.0160 stars/day, intercept 2.44) is a linear approximation over a non-linear decay curve. Customer ratings drop steeply in the first week (4.29 on-time → 3.29 for 1–3 days → 2.10 for 4–7 days) before plateauing near ~1.7 stars. Scatter points hide low-volume outlier days (< 20 reviews).")
 

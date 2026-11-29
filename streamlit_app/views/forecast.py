@@ -111,7 +111,7 @@ def render_forecast_view():
                     hovertemplate="<b>%{x}</b><br>Forward Forecast: R$ %{y:,.2f}<extra></extra>"
                 ))
                 
-            apply_plotly_theme(fig_fc, "Daily Delivered Revenue with 30-Day Holt-Winters Projection (R$)", "Order Date", "Daily Revenue (R$)", height=440)
+            apply_plotly_theme(fig_fc, "Daily Delivered Revenue with 30-Day Holt-Winters Projection (R$)", "Order Date", "Daily Revenue (R$)", height=450, legend_y=-0.22, margin_top=65, margin_bottom=70)
             st.plotly_chart(fig_fc, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "📋 Daily Forecast & Validation Data Table":

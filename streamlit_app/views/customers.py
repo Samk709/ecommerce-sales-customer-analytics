@@ -141,24 +141,42 @@ def render_customers_view(customers_df: pd.DataFrame, orders_df: pd.DataFrame, i
         with rfm_c3:
             one_time_count = total_uniques - repeat_uniques
             fig_donut = go.Figure(data=[go.Pie(
-                labels=["One-Time Buyers (1 Order)", "Repeat Buyers (>=2 Orders)"],
+                labels=["One-time (1 order)", "Repeat (2+ orders)"],
                 values=[one_time_count, repeat_uniques],
-                hole=0.55,
+                hole=0.60,
                 marker_colors=["#CBD5E1", "#10B981"],
                 textinfo="percent",
+                textposition="inside",
                 hovertemplate="<b>%{label}</b><br>Users: %{value:,} (%{percent})<extra></extra>"
             )])
+            apply_plotly_theme(fig_donut, "Buyer Frequency Composition", height=380, legend_y=-0.12, margin_top=70, margin_bottom=70)
             fig_donut.update_layout(
-                legend=dict(
-                    orientation="h",
-                    y=-0.15,
+                title=dict(
+                    text="<b>Buyer Frequency Composition</b>",
+                    font=dict(family="Segoe UI, sans-serif", size=13, color=COLOR_PRIMARY_NAVY),
                     x=0.5,
                     xanchor="center",
+                    y=0.96
+                ),
+                legend=dict(
+                    orientation="h",
+                    y=-0.12,
+                    x=0.5,
+                    xanchor="center",
+                    yanchor="top",
                     font=dict(size=10)
                 ),
-                margin=dict(t=50, b=50, l=20, r=20)
+                margin=dict(t=70, b=70, l=20, r=20),
+                annotations=[
+                    dict(
+                        text=f"<b>{total_uniques:,}</b><br><span style='font-size:10px;color:#64748B'>Total</span>",
+                        x=0.5,
+                        y=0.5,
+                        font=dict(size=13, color=COLOR_PRIMARY_NAVY, family="Segoe UI, sans-serif"),
+                        showarrow=False
+                    )
+                ]
             )
-            apply_plotly_theme(fig_donut, "Buyer Frequency Composition", height=380)
             st.plotly_chart(fig_donut, use_container_width=True, config=PLOTLY_CONFIG)
 
     elif active_sec == "🗓️ Monthly Cohort Retention Heatmap":
