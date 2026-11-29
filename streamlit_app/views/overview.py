@@ -38,13 +38,13 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
     st.markdown(
         '<div class="financial-notice"><b>Operational Standard</b>: Revenue reflects delivered orders only and excludes shipping freight. '
         'All profit and COGS metrics are labelled <i>"assumed margin, not real data"</i> based on category benchmark assumptions. '
-        'Currency is strictly in <b>Brazilian Reais (R\\$ / BRL)</b>.</div>',
+        'Currency is strictly in <b>Brazilian Reais (R$ / BRL)</b>.</div>',
         unsafe_allow_html=True
     )
 
     # Dynamic Key Insight Box
     top_state_name = "SP"
-    top_state_share_str = "with <b>SP</b> leading revenue at <b>R\\$ 5,067,633.16 (38.3% share)</b>"
+    top_state_share_str = "with <b>SP</b> leading revenue at <b>R$ 5,067,633.16 (38.3% share)</b>"
     
     if is_filtered:
         deliv_order_ids = set(orders_df[orders_df["order_status"] == "delivered"]["order_id"])
@@ -59,11 +59,11 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
                     top_state_name = state_rev_series.idxmax()
                     top_state_val = state_rev_series.max()
                     top_state_pct = (top_state_val / kpis["total_revenue_brl"] * 100) if kpis["total_revenue_brl"] > 0 else 0
-                    top_state_share_str = f"with <b>{top_state_name}</b> leading revenue at <b>R\\$ {top_state_val:,.2f} ({top_state_pct:.1f}% share)</b>"
+                    top_state_share_str = f"with <b>{top_state_name}</b> leading revenue at <b>R$ {top_state_val:,.2f} ({top_state_pct:.1f}% share)</b>"
 
     insight_text = (
-        f"💡 <b>Key Insight</b>: The platform generated <b>R\\$ {kpis['total_revenue_brl']:,.2f}</b> in delivered merchandise revenue "
-        f"across <b>{kpis['total_delivered_orders']:,}</b> orders (AOV: <b>R\\$ {kpis['aov_brl']:,.2f}</b>) "
+        f"💡 <b>Key Insight</b>: The platform generated <b>R$ {kpis['total_revenue_brl']:,.2f}</b> in delivered merchandise revenue "
+        f"across <b>{kpis['total_delivered_orders']:,}</b> orders (AOV: <b>R$ {kpis['aov_brl']:,.2f}</b>) "
         f"and <b>{kpis['total_unique_customers']:,}</b> unique buyers, {top_state_share_str}. "
         f"Only <b>{kpis['repeat_customers_count']:,} customers ({kpis['repeat_customer_rate_pct']:.2f}%)</b> made repeat purchases."
     )
@@ -72,11 +72,11 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
     # Helper for responsive executive card formatting
     def format_compact_brl(val: float) -> str:
         if abs(val) >= 1_000_000:
-            return f"R\\$ {val / 1_000_000:.2f}M"
+            return f"R$ {val / 1_000_000:.2f}M"
         elif abs(val) >= 10_000:
-            return f"R\\$ {val / 1_000:.1f}k"
+            return f"R$ {val / 1_000:.1f}k"
         else:
-            return f"R\\$ {val:,.2f}"
+            return f"R$ {val:,.2f}"
 
     # 2. Headline KPI Cards Row (Equal sizing and responsive spacing)
     c1, c2, c3, c4, c5, c6 = st.columns(6)
@@ -84,19 +84,19 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
         render_kpi_card(
             "Merchandise Revenue",
             format_compact_brl(kpis["total_revenue_brl"]),
-            f"R\\$ {kpis['total_revenue_brl']:,.2f} net",
+            f"R$ {kpis['total_revenue_brl']:,.2f} net",
             "Delivered",
             "blue",
-            tooltip=f"Exact Delivered Revenue: R\\$ {kpis['total_revenue_brl']:,.2f} (excludes freight)"
+            tooltip=f"Exact Delivered Revenue: R$ {kpis['total_revenue_brl']:,.2f} (excludes freight)"
         )
     with c2:
         render_kpi_card(
             "Gross Merchandise (GMV)",
             format_compact_brl(kpis["gmv_brl"]),
-            f"Freight: R\\$ {kpis['total_freight_brl']:,.0f}",
+            f"Freight: R$ {kpis['total_freight_brl']:,.0f}",
             "Checkout",
             "blue",
-            tooltip=f"Total Checkout GMV: R\\$ {kpis['gmv_brl']:,.2f}"
+            tooltip=f"Total Checkout GMV: R$ {kpis['gmv_brl']:,.2f}"
         )
     with c3:
         render_kpi_card(
@@ -110,11 +110,11 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
     with c4:
         render_kpi_card(
             "Average Order Value",
-            f"R\\$ {kpis['aov_brl']:,.2f}",
+            f"R$ {kpis['aov_brl']:,.2f}",
             "net spend per order",
             "AOV",
             "blue",
-            tooltip=f"Average Order Value: R\\$ {kpis['aov_brl']:,.2f}"
+            tooltip=f"Average Order Value: R$ {kpis['aov_brl']:,.2f}"
         )
     with c5:
         render_kpi_card(
@@ -123,7 +123,7 @@ def render_overview_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, custom
             f"{kpis['blended_gross_margin_pct']:.1f}% assumed margin",
             "Assumed",
             "amber",
-            tooltip=f"Assumed Gross Profit: R\\$ {kpis['assumed_gross_profit_brl']:,.2f} (assumed margin, not real data)"
+            tooltip=f"Assumed Gross Profit: R$ {kpis['assumed_gross_profit_brl']:,.2f} (assumed margin, not real data)"
         )
     with c6:
         render_kpi_card(

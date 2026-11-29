@@ -52,12 +52,11 @@ def test_page_overview_all_sections_render():
     
     # Verify rendered card values and tooltips
     rendered_text = " ".join([m.value for m in at.markdown])
-    clean_text = rendered_text.replace(r"\$", "$")
-    assert "Total Checkout GMV: R$ 15,419,773.75" in clean_text
-    assert "Assumed Gross Profit: R$ 5,388,818.98" in clean_text
-    assert "Freight: R$ 2,198,276" in clean_text
-    assert "40.8% assumed margin" in clean_text
-    assert "R$ 13,221,498.11 net" in clean_text
+    assert "Total Checkout GMV: R$ 15,419,773.75" in rendered_text
+    assert "Assumed Gross Profit: R$ 5,388,818.98" in rendered_text
+    assert "Freight: R$ 2,198,276" in rendered_text
+    assert "40.8% assumed margin" in rendered_text
+    assert "R$ 13,221,498.11 net" in rendered_text
     
     # Assert widget options match code definitions exactly
     assert _get_widget_options(at.segmented_control[0]) == OVERVIEW_SECTIONS
@@ -149,34 +148,72 @@ def test_overview_pre_2017_monthly_caption():
     expected_caption = "Olist has almost no orders before 2017 (no orders in Nov 2016 and only R\\$10.90 in Dec 2016), so the chart effectively starts in Jan 2017."
     assert any(expected_caption in c for c in captions), f"Expected pre-2017 caption not found in: {captions}"
 
-def test_no_unescaped_dollar_in_markdown():
+def test_html_helpers_and_blocks_contain_no_backslash_dollar():
     """
-    Verify that no unescaped '$' signs exist in any st.markdown or st.caption elements
-    across all 5 pages and all sections, preventing Streamlit KaTeX from misinterpreting
-    currency figures as LaTeX math blocks.
+    Verify that the final strings passed by each HTML helper (render_kpi_card,
+    render_insight_box, render_footer, render_header, and financial notice blocks)
+    never contain '\\$', ensuring clean 'R$' currency display without literal backslashes.
+    """
+    at = AppTest.from_file(APP_PATH, default_timeout=30).run()
+    assert len(at.exception) == 0
+
+    backslash_dollar_found = []
+
+    for page_name, sections in ALL_PAGE_SECTIONS.items():
+        at.sidebar.radio[0].set_value(page_name).run()
+        assert len(at.exception) == 0
+
+        for sec in sections:
+            at.segmented_control[0].set_value(sec).run()
+            assert len(at.exception) == 0
+
+            for m in at.markdown:
+                val = m.value.strip()
+                if val.startswith("<") or "<div" in val:
+                    if r"\$" in val:
+                        backslash_dollar_found.append((page_name, sec, val[:100]))
+
+    assert len(backslash_dollar_found) == 0, (
+        f"Found literal '\\$' in HTML blocks: {backslash_dollar_found}"
+    )
+
+def test_plain_markdown_and_captions_with_multiple_dollars_are_escaped():
+    """
+    Verify that every plain caption or markdown string (containing no HTML block tags)
+    that contains two or more '$' signs has every '$' escaped with '\\', preventing
+    Streamlit KaTeX from misinterpreting currency text as LaTeX math blocks.
     """
     import re
     at = AppTest.from_file(APP_PATH, default_timeout=30).run()
     assert len(at.exception) == 0
-    
-    unescaped_matches = []
-    
+
+    unescaped_multiple_dollars = []
+
     for page_name, sections in ALL_PAGE_SECTIONS.items():
         at.sidebar.radio[0].set_value(page_name).run()
         assert len(at.exception) == 0
-        
+
         for sec in sections:
             at.segmented_control[0].set_value(sec).run()
             assert len(at.exception) == 0
-            
-            for m in at.markdown:
-                matches = list(re.finditer(r'(?<!\\)\$', m.value))
-                for match in matches:
-                    unescaped_matches.append((page_name, sec, "markdown", m.value[max(0, match.start()-15):min(len(m.value), match.end()+15)]))
-                    
-            for c in at.caption:
-                matches = list(re.finditer(r'(?<!\\)\$', c.value))
-                for match in matches:
-                    unescaped_matches.append((page_name, sec, "caption", c.value[max(0, match.start()-15):min(len(c.value), match.end()+15)]))
 
-    assert len(unescaped_matches) == 0, f"Found unescaped dollar signs in Streamlit markdown/captions: {unescaped_matches}"
+            for c in at.caption:
+                val = c.value
+                total_dollars = len(re.findall(r'\\?\$', val))
+                if total_dollars >= 2:
+                    unescaped = re.findall(r'(?<!\\)\$', val)
+                    if unescaped:
+                        unescaped_multiple_dollars.append((page_name, sec, "caption", val[:100]))
+
+            for m in at.markdown:
+                val = m.value.strip()
+                if not val.startswith("<") and "<div" not in val:
+                    total_dollars = len(re.findall(r'\\?\$', val))
+                    if total_dollars >= 2:
+                        unescaped = re.findall(r'(?<!\\)\$', val)
+                        if unescaped:
+                            unescaped_multiple_dollars.append((page_name, sec, "markdown", val[:100]))
+
+    assert len(unescaped_multiple_dollars) == 0, (
+        f"Found plain markdown/caption strings with 2+ dollars unescaped: {unescaped_multiple_dollars}"
+    )

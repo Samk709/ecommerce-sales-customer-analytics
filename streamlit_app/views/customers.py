@@ -69,11 +69,11 @@ def render_customers_view(customers_df: pd.DataFrame, orders_df: pd.DataFrame, i
             tv_count = top_val_row.iloc[0]["customer_count"]
             tv_rev = top_val_row.iloc[0]["total_revenue_brl"]
             tv_share = (tv_rev / rfm_summary["total_revenue_brl"].sum() * 100) if rfm_summary["total_revenue_brl"].sum() > 0 else 0
-            top_val_insight = f" The <b>Top Value</b> segment ({tv_count:,} buyers) drives <b>R\\$ {tv_rev:,.2f} ({tv_share:.1f}% of revenue)</b>."
+            top_val_insight = f" The <b>Top Value</b> segment ({tv_count:,} buyers) drives <b>R$ {tv_rev:,.2f} ({tv_share:.1f}% of revenue)</b>."
 
     insight_text = (
         f"💡 <b>Key Insight</b>: Only <b>{repeat_uniques:,} of {total_uniques:,} customers ({repeat_rate:.2f}%)</b> are repeat buyers, "
-        f"yet repeat buyers deliver an average CLV of <b>R\\$ 260.05</b> versus <b>R\\$ 137.96</b> for one-time buyers (+88.5% spend premium).{top_val_insight}{m1_retention_str}"
+        f"yet repeat buyers deliver an average CLV of <b>R$ 260.05</b> versus <b>R$ 137.96</b> for one-time buyers (+88.5% spend premium).{top_val_insight}{m1_retention_str}"
     )
     render_insight_box(insight_text)
 
@@ -84,9 +84,9 @@ def render_customers_view(customers_df: pd.DataFrame, orders_df: pd.DataFrame, i
     with c2:
         render_kpi_card("Repeat Customers", f"{repeat_uniques:,}", f"{repeat_rate:.2f}% repeat purchase rate", "Repeat", "green")
     with c3:
-        render_kpi_card("Historical CLV", f"R\\$ {overall_clv:,.2f}", "average lifetime merchandise spend", "CLV", "blue")
+        render_kpi_card("Historical CLV", f"R$ {overall_clv:,.2f}", "average lifetime merchandise spend", "CLV", "blue")
     with c4:
-        render_kpi_card("Repeat Spend Premium", "R\\$ 260.05 vs R\\$ 137.96", "+88.5% spend per repeat user", "Premium", "amber")
+        render_kpi_card("Repeat Spend Premium", "R$ 260.05 vs R$ 137.96", "+88.5% spend per repeat user", "Premium", "amber")
 
     st.markdown("<br>", unsafe_allow_html=True)
     

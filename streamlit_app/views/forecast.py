@@ -33,7 +33,7 @@ def render_forecast_view():
     st.markdown(
         '<div class="financial-notice"><b>Forecasting Methodology</b>: Baseline 30-day forward projection generated using an additive '
         '<b>Holt-Winters Exponential Smoothing</b> model capturing daily baseline trend and 7-day weekly cyclicality. '
-        'Model accuracy is validated against an operational 30-day holdout test window; the forward horizon serves as an illustrative baseline. Currency: Brazilian Reais (R\\$).</div>',
+        'Model accuracy is validated against an operational 30-day holdout test window; the forward horizon serves as an illustrative baseline. Currency: Brazilian Reais (R$).</div>',
         unsafe_allow_html=True
     )
     
@@ -46,9 +46,9 @@ def render_forecast_view():
         avg_30d_proj = future_30d.mean()
         insight_text = (
             f"💡 <b>Key Insight</b>: The additive Holt-Winters model captures 7-day weekly cyclicality with a "
-            f"<b>holdout WAPE of 12.90%</b> (MAE: <b>R\\$ 4,647.90</b> vs holdout mean R\\$ 36,038.69). "
+            f"<b>holdout WAPE of 12.90%</b> (MAE: <b>R$ 4,647.90</b> vs holdout mean R$ 36,038.69). "
             f"Over the 30-day forward horizon after dataset end, delivered merchandise revenue is projected at "
-            f"<b>R\\$ {total_30d_proj:,.2f}</b> (averaging <b>R\\$ {avg_30d_proj:,.2f}/day</b>) as an illustrative baseline."
+            f"<b>R$ {total_30d_proj:,.2f}</b> (averaging <b>R$ {avg_30d_proj:,.2f}/day</b>) as an illustrative baseline."
         )
     else:
         insight_text = "💡 <b>Key Insight</b>: 30-day baseline sales forecast captures 7-day weekly cyclicality with holdout WAPE 12.90%."
@@ -59,13 +59,13 @@ def render_forecast_view():
     with c1:
         render_kpi_card("Holdout WAPE", "12.90%", "MAE / Test Mean", "Accuracy", "green")
     with c2:
-        render_kpi_card("Validation MAE", "R\\$ 4,647.90", "mean absolute error", "Error", "blue")
+        render_kpi_card("Validation MAE", "R$ 4,647.90", "mean absolute error", "Error", "blue")
     with c3:
-        render_kpi_card("Validation RMSE", "R\\$ 5,693.14", "root mean squared error", "Error", "blue")
+        render_kpi_card("Validation RMSE", "R$ 5,693.14", "root mean squared error", "Error", "blue")
     with c4:
-        render_kpi_card("Holdout Daily Mean", "R\\$ 36,038.69", "Jul 22 - Aug 20, 2018 actuals", "Actuals", "blue")
+        render_kpi_card("Holdout Daily Mean", "R$ 36,038.69", "Jul 22 - Aug 20, 2018 actuals", "Actuals", "blue")
     with c5:
-        render_kpi_card("Forecast Daily Mean", "R\\$ 33,741.09", "predicted holdout daily mean", "Forecast", "amber")
+        render_kpi_card("Forecast Daily Mean", "R$ 33,741.09", "predicted holdout daily mean", "Forecast", "amber")
 
     st.markdown("<br>", unsafe_allow_html=True)
     

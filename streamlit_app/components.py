@@ -240,11 +240,10 @@ def escape_markdown_dollars(text: str) -> str:
 
 def render_insight_box(insight_text: str):
     """Renders a dynamically generated Key Insight card at the top of a page."""
-    safe_text = escape_markdown_dollars(insight_text)
     st.markdown(
         f"""
         <div class="key-insight-card">
-            {safe_text}
+            {insight_text}
         </div>
         """,
         unsafe_allow_html=True
@@ -265,21 +264,17 @@ def render_kpi_card(
     tooltip: str = ""
 ):
     """Renders a styled corporate KPI card with consistent size and readable typography."""
-    safe_label = escape_markdown_dollars(label)
-    safe_value = escape_markdown_dollars(value)
-    safe_subtext = escape_markdown_dollars(subtext)
-    safe_tooltip = escape_markdown_dollars(tooltip) if tooltip else safe_value
     badge_html = f'<span class="kpi-badge badge-{badge_type}">{badge_text}</span>' if badge_text else ''
-    title_attr = f' title="{safe_tooltip}"'
+    title_attr = f' title="{tooltip}"' if tooltip else f' title="{value}"'
     st.markdown(
         f"""
         <div class="kpi-card"{title_attr}>
             <div class="kpi-label">
-                <span>{safe_label}</span>
+                <span>{label}</span>
                 {badge_html}
             </div>
-            <div class="kpi-value"{title_attr}>{safe_value}</div>
-            <div class="kpi-subtext">{safe_subtext}</div>
+            <div class="kpi-value"{title_attr}>{value}</div>
+            <div class="kpi-subtext">{subtext}</div>
         </div>
         """,
         unsafe_allow_html=True
@@ -292,7 +287,7 @@ def render_footer():
         <div class="footer-container">
             <div class="footer-left">
                 <strong>Data Source:</strong> Brazilian E-Commerce Public Dataset by Olist (2016–2018) &bull; 
-                <strong>Currency:</strong> Brazilian Reais (R\\$ / BRL) &bull; 
+                <strong>Currency:</strong> Brazilian Reais (R$ / BRL) &bull; 
                 <strong>Scope:</strong> Delivered orders only (excludes freight unless designated GMV)
             </div>
             <div class="footer-right">

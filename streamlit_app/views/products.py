@@ -36,7 +36,7 @@ def render_products_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, produc
     st.markdown(
         '<div class="financial-notice"><b>Financial Notice</b>: Product cost and profitability figures are calculated using benchmark category margins '
         'from <code>config/margin_assumptions.yaml</code> and labelled <b>"assumed margin, not real data"</b>. '
-        'Revenue reflects delivered items only in Brazilian Reais (R\\$).</div>',
+        'Revenue reflects delivered items only in Brazilian Reais (R$).</div>',
         unsafe_allow_html=True
     )
     
@@ -87,8 +87,8 @@ def render_products_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, produc
     if not cat_summary.empty:
         insight_text = (
             f"💡 <b>Key Insight</b>: <b>{top_cat}</b> is the leading sector, driving "
-            f"<b>R\\$ {top_rev:,.2f} ({top_share:.1f}% of sales)</b> with an assumed margin of <b>{top_margin:.1f}%</b>. "
-            f"Overall platform blended gross margin is <b>{blended_margin:.2f}%</b> (R\\$ {total_gp:,.2f} gross profit).{pareto_insight_str}"
+            f"<b>R$ {top_rev:,.2f} ({top_share:.1f}% of sales)</b> with an assumed margin of <b>{top_margin:.1f}%</b>. "
+            f"Overall platform blended gross margin is <b>{blended_margin:.2f}%</b> (R$ {total_gp:,.2f} gross profit).{pareto_insight_str}"
         )
     else:
         insight_text = "💡 <b>Key Insight</b>: Products and category margin overview."
@@ -97,13 +97,13 @@ def render_products_view(orders_df: pd.DataFrame, items_df: pd.DataFrame, produc
     # 2. KPI Cards Row
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        render_kpi_card("Merchandise Revenue", f"R\\$ {total_rev:,.2f}", "delivered items across filtered categories", "Sales", "blue")
+        render_kpi_card("Merchandise Revenue", f"R$ {total_rev:,.2f}", "delivered items across filtered categories", "Sales", "blue")
     with c2:
-        render_kpi_card("Assumed Gross Profit", f"R\\$ {total_gp:,.2f}", "assumed margin, not real data", "Profit", "green")
+        render_kpi_card("Assumed Gross Profit", f"R$ {total_gp:,.2f}", "assumed margin, not real data", "Profit", "green")
     with c3:
         render_kpi_card("Blended Gross Margin", f"{blended_margin:.2f}%", "assumed margin benchmark", "Margin", "amber")
     with c4:
-        render_kpi_card("Top Selling Sector", top_cat, f"R\\$ {top_rev:,.0f}" if total_rev > 0 else "", "Leader", "blue")
+        render_kpi_card("Top Selling Sector", top_cat, f"R$ {top_rev:,.0f}" if total_rev > 0 else "", "Leader", "blue")
 
     st.markdown("<br>", unsafe_allow_html=True)
     
